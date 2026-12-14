@@ -7,6 +7,7 @@ __pycache__
 
 build
 *.egg-info
+*.zip
 
 !.env.worker
 !.env.server
@@ -16,3 +17,6 @@ logs
 circuits/
 experiments/results
 lightning_logs/
+
+# MkDocs build output
+/site/

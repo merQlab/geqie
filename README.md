@@ -1,30 +1,40 @@
-# geqie <!-- omit in toc -->
+<!-- # GEQIE -->
 
-<img src="assets/geqie_logo.png" alt="image" width="50%" height="auto">
+<img src="assets/geqie_title.png" alt="image" width="50%" height="auto">
+
+
+## Description <!-- omit in toc -->
+
+GEQIE (from General Equation of Quantum Image Encoding [[1](#references)]) is a framework for rapid prototyping, simulation, and evaluation of quantum image encodings. Each encoding is defined by a small set of functions (`init`, `data`, `map`, and optionally `retrieve`), from which GEQIE builds the encoding circuit. It can later run the circuit on a simulator or hardware backend, and reconstruct the image from the measurement results. 
+
 
 ## Table of contents <!-- omit in toc -->
 
-- [Description](#description)
+- [Documentation](#documentation)
 - [Packages](#packages)
 - [Installation](#installation)
 - [Examples](#examples)
-  - [Notebooks](#notebooks)
-    - [Core GEQIE](#core-geqie)
-    - [GEQIE QML](#geqie-qml)
+  - [Python usage](#python-usage)
   - [CLI usage](#cli-usage)
-- [Playground (GUI)](#playground-gui)
+  - [Notebooks](#notebooks)
+    - [GEQIE](#geqie)
+    - [GEQIE QML](#geqie-qml)
+- [Web Playground](#web-playground)
+- [Acknowledgements](#acknowledgements)
 - [Related research](#related-research)
 - [Citation](#citation)
-- [Acknowledgements](#acknowledgements)
+- [References](#references)
+
+
+## Documentation
+
+Full documentation is available at [https://merqlab.github.io/geqie](https://merqlab.github.io/geqie/). 
 
 Related documentation:
-- [GEQIE Core Package](geqie/README.md)
-- [GEQIE QML](geqie-qml/README.md)
-- [GEQIE GUI](gui/README.md)
+- [`geqie/README.md`](geqie/README.md)
+- [`geqie-qml/README.md`](geqie-qml/README.md)
+- [`gui/README.md`](gui/README.md)
 
-## Description
-
-![geqie_diagram](assets/geqie_diagram.png)
 
 ## Packages
 
@@ -33,6 +43,7 @@ Related documentation:
 | [`geqie/`](geqie/README.md) | Core quantum image encoding library with CLI |
 | [`geqie-qml/`](geqie-qml/README.md) | QML integration extensions for geqie |
 
+
 ## Installation
 
 ```bash
@@ -40,48 +51,79 @@ pip install geqie/
 pip install geqie-qml/   # optional, for QML support
 ```
 
+
 ## Examples
+
+### Python usage
+
+```python
+import numpy as np
+from PIL import Image
+
+import geqie
+from geqie.encodings import frqi
+
+image = np.asarray(Image.open("assets/test_images/grayscale/test_image_4x4.png"))
+
+circuit = geqie.encode(frqi.init_function, frqi.data_function, frqi.map_function, image)
+counts = geqie.simulate(circuit, n_shots=1024)
+reconstructed = geqie.retrieve(frqi.retrieve_function, counts)
+```
+
+To run the circuit on IBM Quantum hardware instead of the simulator:
+
+```python notest
+counts = geqie.execute(circuit, n_shots=1024, credentials_name="my-ibm-credentials")
+```
+
+### CLI usage
+
+```bash
+geqie list-encodings
+geqie simulate --encoding frqi --image-path assets/test_images/grayscale/test_image.png --n-shots 1024 --return-padded-counts true
+geqie execute --encoding frqi --image-path assets/test_images/grayscale/test_image.png --n-shots 1024
+```
+
+See [geqie/README.md](geqie/README.md) for the full API and CLI reference.
 
 ### Notebooks
 
 See the [`examples/`](examples/) directory for iPython notebooks:
 
-#### Core GEQIE
+
+#### GEQIE
 
 | Notebook | Description |
 |---|---|
+| [`cosmic_web/geqie_mfrqi_encoding.ipynb`](experiments/cosmic_web/geqie_mfrqi_encoding.ipynb) | MFRQI encoding of Cosmic Web |
+| [`encodings/`](examples/encodings) | Encoding examples notebooks directory, e.g. FRQI below |
 | [`encodings/frqi.ipynb`](examples/encodings/frqi.ipynb) | FRQI encoding |
-| [`encodings/frqci.ipynb`](examples/encodings/frqci.ipynb) | FRQCI encoding |
-| [`encodings/neqr.ipynb`](examples/encodings/neqr.ipynb) | NEQR encoding |
-| [`encodings/ncqi.ipynb`](examples/encodings/ncqi.ipynb) | NCQI encoding |
-| [`encodings/mcqi.ipynb`](examples/encodings/mcqi.ipynb) | MCQI encoding |
-| [`encodings/mfrqi.ipynb`](examples/encodings/mfrqi.ipynb) | MFRQI encoding |
-| [`encodings/ifrqi.ipynb`](examples/encodings/ifrqi.ipynb) | IFRQI encoding |
-| [`encodings/qrci.ipynb`](examples/encodings/qrci.ipynb) | QRCI encoding |
-| [`encodings/qualpi.ipynb`](examples/encodings/qualpi.ipynb) | QUALPI encoding |
-| [`execute.ipynb`](examples/execute.ipynb) | Running encodings with the execute command |
+| [`execute.ipynb`](examples/execute.ipynb) | Execution on IBM Quantum Platform with the `execute` command |
 | [`experiments_cli.ipynb`](examples/experiments_cli.ipynb) | CLI-based experiment workflows |
 
 
 #### GEQIE QML
 
-
 | Notebook | Description |
 |---|---|
 | [`geqie_qml_precompute.ipynb`](examples/geqie_qml_precompute.ipynb) | QML precomputation pipeline |
+| [`geqie_qml_training_precomputed.ipynb`](examples/geqie_qml_training_precomputed.ipynb) | QML training on precomputed data |
+| [`geqie_qml_training_live.ipynb`](examples/geqie_qml_training_live.ipynb) | QML training on live images |
 
 
-### CLI usage
-
-See [geqie/README.md](geqie/README.md) for full CLI reference.
-
-## Playground (GUI)
+## Web Playground
 
 Public GUI access: [https://web-staging-eb84.up.railway.app](https://web-staging-eb84.up.railway.app/) (Pending deployment on the university infrastructure).
 
 ![geqie_gui_gif](assets/geqie_gui.gif)
 
 See the [gui/README.md](gui/README.md) for instructions on running the GEQIE GUI locally.
+
+
+## Acknowledgements
+
+The authors would like to acknowledge that this repository is maintained for the OptiQ project. This Project has received funding from the European Union’s Horizon Europe programme under the grant agreement No 101080374-OptiQ. Supplementarily, the Project is co-financed from the resources of the Polish Ministry of Science and Higher Education in a frame of programme International Co-financed Projects. Disclaimer Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency (REA–granting authority). Neither the European Union nor the granting authority can beheld responsible for them.
+
 
 ## Related research
 
@@ -95,6 +137,18 @@ If you use this code in your research, please cite the main paper:
 
 *GEQIE Framework for Rapid Quantum Image Encoding* at https://arxiv.org/abs/2512.24973
 
-## Acknowledgements
+```bibtex
+@misc{potempa2025geqie,
+  title         = {GEQIE Framework for Rapid Quantum Image Encoding},
+  author        = {Rafał Potempa and Michał Kordasz and Józef P. Cyran and Kamil Wereszczyński and Krzysztof Simiński},
+  year          = {2025},
+  eprint        = {2512.24973},
+  archivePrefix = {arXiv},
+  primaryClass  = {quant-ph},
+  url           = {https://arxiv.org/abs/2512.24973}
+}
+```
 
-The authors would like to acknowledge that this repository is maintained for the OptiQ project. This Project has received funding from the European Union’s Horizon Europe programme under the grant agreement No 101080374-OptiQ. Supplementarily, the Project is co-financed from the resources of the Polish Ministry of Science and Higher Education in a frame of programme International Co-financed Projects. Disclaimer Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency (REA–granting authority). Neither the European Union nor the granting authority can beheld responsible for them.
+## References
+
+- [1] *Deliverable D3.1 (scientific) Report on a potential of quantum computers for image recognition*, https://cordis.europa.eu/project/id/101080374/results
