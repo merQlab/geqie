@@ -1,0 +1,458 @@
+2026-11-05 13:51:12,081 INFO Command: experiments/QNN_integration/fast_layer/experiments/training/cnn_frqi_feature_maps_vqc_dense_training.py
+2026-11-05 13:51:12,081 INFO Session log: /home/ODM/mkordasz/geqie/experiments/QNN_integration/fast_layer/lightning_logs/run_2026-11-05T13-51-12.log
+2026-11-05 13:51:12,081 INFO Dataset: /mnt/data02/mkordasz/datasets_joblib/MNIST_Digits_5_subsets_train_val_test_16x16.joblib | logs: /home/ODM/mkordasz/geqie/experiments/QNN_integration/fast_layer/lightning_logs
+2026-11-05 13:51:12,083 INFO === cnn_frqi_feature_maps_sampler_ansatz_dense / subset_1 ===
+2026-11-05 13:51:12,083 INFO Dataset: /mnt/data02/mkordasz/datasets_joblib/MNIST_Digits_5_subsets_train_val_test_16x16.joblib
+2026-11-05 13:51:12,699 INFO Train: 921, Val: 231, Test: 288
+2026-11-05 13:51:40,821 INFO ==========================================================================================
+Layer (type:depth-idx)                   Output Shape              Param #
+==========================================================================================
+CNNFRQISamplerAnsatzDenseClassifier      [16, 10]                  --
+├─Sequential: 1-1                        [16, 8, 8, 8]             --
+│    └─Conv2d: 2-1                       [16, 8, 16, 16]           80
+│    └─BatchNorm2d: 2-2                  [16, 8, 16, 16]           16
+│    └─ReLU: 2-3                         [16, 8, 16, 16]           --
+│    └─MaxPool2d: 2-4                    [16, 8, 8, 8]             --
+│    └─Conv2d: 2-5                       [16, 8, 8, 8]             584
+│    └─BatchNorm2d: 2-6                  [16, 8, 8, 8]             16
+│    └─ReLU: 2-7                         [16, 8, 8, 8]             --
+├─GEQIELayer: 1-2                        [128, 128]                --
+├─ModuleList: 1-3                        --                        --
+│    └─SamplerAnsatzLayer: 2-8           [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-9           [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-10          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-11          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-12          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-13          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-14          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-15          [16, 128]                 21
+├─Flatten: 1-4                           [16, 1024]                --
+├─Linear: 1-5                            [16, 10]                  10,250
+├─LogSoftmax: 1-6                        [16, 10]                  --
+==========================================================================================
+Total params: 11,114
+Trainable params: 11,114
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 1.43
+==========================================================================================
+Input size (MB): 0.02
+Forward/backward pass size (MB): 0.79
+Params size (MB): 0.04
+Estimated Total Size (MB): 0.85
+==========================================================================================
+2026-11-05 13:51:40,893 INFO GPU available: False, used: False
+2026-11-05 13:51:40,894 INFO TPU available: False, using: 0 TPU cores
+2026-11-05 13:51:40,895 INFO 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+2026-11-05 13:51:40,895 INFO 💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+2026-11-05 13:51:40,901 INFO 
+  | Name      | Type                                | Params | Mode  | FLOPs
+----------------------------------------------------------------------------------
+0 | model     | CNNFRQISamplerAnsatzDenseClassifier | 11.1 K | train | 0    
+1 | train_acc | MulticlassAccuracy                  | 0      | train | 0    
+2 | val_acc   | MulticlassAccuracy                  | 0      | train | 0    
+3 | test_acc  | MulticlassAccuracy                  | 0      | train | 0    
+----------------------------------------------------------------------------------
+11.1 K    Trainable params
+0         Non-trainable params
+11.1 K    Total params
+0.044     Total estimated model params size (MB)
+25        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+2026-11-05 13:51:40,904 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+2026-11-05 13:51:40,905 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-05 13:51:40,924 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-05 20:24:17,141 INFO epoch 0 | lr=0.0010 train_acc=0.4518 train_loss=1.6450 val_acc=0.6407 val_loss=1.1176 | epoch 23556.21s (train 23147.85s, val 408.21s) | batch mean 406.103s max 409.079s (57 batches)
+2026-11-06 02:56:47,719 INFO epoch 1 | lr=0.0010 train_acc=0.7533 train_loss=0.7936 val_acc=0.8139 val_loss=0.6648 | epoch 23550.50s (train 23145.62s, val 404.75s) | batch mean 406.063s max 407.704s (57 batches)
+2026-11-06 09:29:09,592 INFO epoch 2 | lr=0.0010 train_acc=0.8695 train_loss=0.5167 val_acc=0.8485 val_loss=0.5122 | epoch 23541.86s (train 23133.05s, val 408.68s) | batch mean 405.843s max 407.675s (57 batches)
+2026-11-06 16:01:34,607 INFO epoch 3 | lr=0.0010 train_acc=0.8882 train_loss=0.4062 val_acc=0.8961 val_loss=0.4697 | epoch 23545.00s (train 23134.04s, val 410.82s) | batch mean 405.860s max 408.138s (57 batches)
+2026-11-06 22:34:01,542 INFO epoch 4 | lr=0.0010 train_acc=0.9068 train_loss=0.3689 val_acc=0.8918 val_loss=0.3704 | epoch 23546.91s (train 23137.91s, val 408.86s) | batch mean 405.928s max 407.770s (57 batches)
+2026-11-07 05:06:40,198 INFO epoch 5 | lr=0.0010 train_acc=0.9265 train_loss=0.2927 val_acc=0.8918 val_loss=0.4192 | epoch 23558.64s (train 23153.87s, val 404.63s) | batch mean 406.208s max 408.383s (57 batches)
+2026-11-07 11:39:15,812 INFO epoch 6 | lr=0.0010 train_acc=0.9353 train_loss=0.2635 val_acc=0.9091 val_loss=0.3481 | epoch 23555.60s (train 23145.92s, val 409.54s) | batch mean 406.069s max 408.269s (57 batches)
+2026-11-07 18:12:12,428 INFO epoch 7 | lr=0.0010 train_acc=0.9408 train_loss=0.2478 val_acc=0.8658 val_loss=0.3817 | epoch 23576.60s (train 23167.79s, val 408.67s) | batch mean 406.453s max 408.249s (57 batches)
+2026-11-08 00:44:57,028 INFO epoch 8 | lr=0.0010 train_acc=0.9408 train_loss=0.2284 val_acc=0.8355 val_loss=0.4045 | epoch 23564.58s (train 23155.34s, val 409.11s) | batch mean 406.234s max 407.990s (57 batches)
+2026-11-08 07:17:13,642 INFO epoch 9 | lr=0.0010 train_acc=0.9200 train_loss=0.2641 val_acc=0.8788 val_loss=0.3475 | epoch 23536.60s (train 23131.97s, val 404.49s) | batch mean 405.824s max 408.602s (57 batches)
+2026-11-08 13:49:16,196 INFO epoch 10 | lr=0.0010 train_acc=0.9419 train_loss=0.2330 val_acc=0.8745 val_loss=0.3818 | epoch 23522.54s (train 23117.57s, val 404.83s) | batch mean 405.571s max 407.551s (57 batches)
+2026-11-08 20:21:54,066 INFO epoch 11 | lr=0.0010 train_acc=0.9276 train_loss=0.2645 val_acc=0.8182 val_loss=0.4819 | epoch 23557.85s (train 23149.79s, val 407.93s) | batch mean 406.137s max 409.797s (57 batches)
+2026-11-09 02:54:36,683 INFO epoch 12 | lr=0.0010 train_acc=0.9068 train_loss=0.3098 val_acc=0.8398 val_loss=0.4659 | epoch 23562.60s (train 23153.90s, val 408.56s) | batch mean 406.209s max 408.448s (57 batches)
+2026-11-09 09:27:09,761 INFO epoch 13 | lr=0.0010 train_acc=0.9156 train_loss=0.2731 val_acc=0.8009 val_loss=0.5553 | epoch 23553.06s (train 23145.66s, val 407.25s) | batch mean 406.064s max 407.839s (57 batches)
+2026-11-09 15:59:53,373 INFO epoch 14 | lr=0.0005 train_acc=0.9353 train_loss=0.2260 val_acc=0.8788 val_loss=0.4834 | epoch 23563.59s (train 23156.19s, val 407.27s) | batch mean 406.249s max 408.810s (57 batches)
+2026-11-09 15:59:53,469 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+2026-11-09 15:59:53,469 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'test_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-09 16:08:08,097 INFO Finished: {'test_loss': 0.5373085737228394, 'test_acc': 0.8402777910232544}
+2026-11-09 16:08:08,098 INFO Timing: total 353815.5s (fit 353292.5s, test 494.1s) | epoch mean 23552.81s | batch mean 406.054s
+2026-11-09 16:08:08,099 INFO === cnn_frqi_feature_maps_sampler_ansatz_dense / subset_2 ===
+2026-11-09 16:08:08,099 INFO Dataset: /mnt/data02/mkordasz/datasets_joblib/MNIST_Digits_5_subsets_train_val_test_16x16.joblib
+2026-11-09 16:08:08,236 INFO Train: 921, Val: 231, Test: 288
+2026-11-09 16:08:35,814 INFO ==========================================================================================
+Layer (type:depth-idx)                   Output Shape              Param #
+==========================================================================================
+CNNFRQISamplerAnsatzDenseClassifier      [16, 10]                  --
+├─Sequential: 1-1                        [16, 8, 8, 8]             --
+│    └─Conv2d: 2-1                       [16, 8, 16, 16]           80
+│    └─BatchNorm2d: 2-2                  [16, 8, 16, 16]           16
+│    └─ReLU: 2-3                         [16, 8, 16, 16]           --
+│    └─MaxPool2d: 2-4                    [16, 8, 8, 8]             --
+│    └─Conv2d: 2-5                       [16, 8, 8, 8]             584
+│    └─BatchNorm2d: 2-6                  [16, 8, 8, 8]             16
+│    └─ReLU: 2-7                         [16, 8, 8, 8]             --
+├─GEQIELayer: 1-2                        [128, 128]                --
+├─ModuleList: 1-3                        --                        --
+│    └─SamplerAnsatzLayer: 2-8           [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-9           [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-10          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-11          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-12          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-13          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-14          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-15          [16, 128]                 21
+├─Flatten: 1-4                           [16, 1024]                --
+├─Linear: 1-5                            [16, 10]                  10,250
+├─LogSoftmax: 1-6                        [16, 10]                  --
+==========================================================================================
+Total params: 11,114
+Trainable params: 11,114
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 1.43
+==========================================================================================
+Input size (MB): 0.02
+Forward/backward pass size (MB): 0.79
+Params size (MB): 0.04
+Estimated Total Size (MB): 0.85
+==========================================================================================
+2026-11-09 16:08:35,835 INFO GPU available: False, used: False
+2026-11-09 16:08:35,835 INFO TPU available: False, using: 0 TPU cores
+2026-11-09 16:08:35,835 INFO 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+2026-11-09 16:08:35,836 INFO 💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+2026-11-09 16:08:35,840 INFO 
+  | Name      | Type                                | Params | Mode  | FLOPs
+----------------------------------------------------------------------------------
+0 | model     | CNNFRQISamplerAnsatzDenseClassifier | 11.1 K | train | 0    
+1 | train_acc | MulticlassAccuracy                  | 0      | train | 0    
+2 | val_acc   | MulticlassAccuracy                  | 0      | train | 0    
+3 | test_acc  | MulticlassAccuracy                  | 0      | train | 0    
+----------------------------------------------------------------------------------
+11.1 K    Trainable params
+0         Non-trainable params
+11.1 K    Total params
+0.044     Total estimated model params size (MB)
+25        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+2026-11-09 16:08:35,843 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+2026-11-09 16:08:35,843 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-09 16:08:35,844 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-09 22:41:00,488 INFO epoch 0 | lr=0.0010 train_acc=0.4616 train_loss=1.6833 val_acc=0.6883 val_loss=1.0220 | epoch 23544.64s (train 23140.53s, val 403.97s) | batch mean 405.974s max 408.354s (57 batches)
+2026-11-10 05:13:15,488 INFO epoch 1 | lr=0.0010 train_acc=0.7654 train_loss=0.8016 val_acc=0.7706 val_loss=0.7721 | epoch 23534.98s (train 23130.89s, val 403.94s) | batch mean 405.805s max 407.625s (57 batches)
+2026-11-10 11:45:07,528 INFO epoch 2 | lr=0.0010 train_acc=0.8465 train_loss=0.5703 val_acc=0.7792 val_loss=0.6651 | epoch 23512.02s (train 23105.73s, val 406.13s) | batch mean 405.364s max 408.205s (57 batches)
+2026-11-10 18:16:54,903 INFO epoch 3 | lr=0.0010 train_acc=0.8487 train_loss=0.5279 val_acc=0.7662 val_loss=0.7643 | epoch 23507.36s (train 23101.27s, val 405.94s) | batch mean 405.285s max 406.906s (57 batches)
+2026-11-11 00:48:56,928 INFO epoch 4 | lr=0.0010 train_acc=0.8662 train_loss=0.4632 val_acc=0.8312 val_loss=0.4980 | epoch 23522.01s (train 23113.29s, val 408.57s) | batch mean 405.496s max 407.540s (57 batches)
+2026-11-11 07:20:50,615 INFO epoch 5 | lr=0.0010 train_acc=0.8893 train_loss=0.3684 val_acc=0.7965 val_loss=0.5630 | epoch 23513.67s (train 23106.59s, val 406.94s) | batch mean 405.379s max 407.877s (57 batches)
+2026-11-11 13:52:42,710 INFO epoch 6 | lr=0.0010 train_acc=0.8958 train_loss=0.3624 val_acc=0.8442 val_loss=0.4856 | epoch 23512.08s (train 23107.73s, val 404.17s) | batch mean 405.399s max 406.741s (57 batches)
+2026-11-11 20:24:45,331 INFO epoch 7 | lr=0.0010 train_acc=0.8969 train_loss=0.3618 val_acc=0.8225 val_loss=0.5174 | epoch 23522.60s (train 23116.44s, val 405.99s) | batch mean 405.552s max 408.712s (57 batches)
+2026-11-12 02:56:44,337 INFO epoch 8 | lr=0.0010 train_acc=0.9265 train_loss=0.2711 val_acc=0.8355 val_loss=0.4532 | epoch 23518.99s (train 23112.94s, val 405.89s) | batch mean 405.490s max 407.222s (57 batches)
+2026-11-12 09:28:39,172 INFO epoch 9 | lr=0.0010 train_acc=0.9276 train_loss=0.2470 val_acc=0.8095 val_loss=0.5447 | epoch 23514.82s (train 23109.94s, val 404.72s) | batch mean 405.438s max 406.938s (57 batches)
+2026-11-12 16:00:24,971 INFO epoch 10 | lr=0.0010 train_acc=0.9189 train_loss=0.2727 val_acc=0.8615 val_loss=0.4575 | epoch 23505.78s (train 23100.86s, val 404.80s) | batch mean 405.278s max 407.608s (57 batches)
+2026-11-12 22:32:19,952 INFO epoch 11 | lr=0.0010 train_acc=0.9057 train_loss=0.2592 val_acc=0.8225 val_loss=0.5254 | epoch 23514.96s (train 23110.47s, val 404.29s) | batch mean 405.447s max 407.982s (57 batches)
+2026-11-13 05:04:16,234 INFO epoch 12 | lr=0.0010 train_acc=0.9200 train_loss=0.2645 val_acc=0.8225 val_loss=0.5141 | epoch 23516.26s (train 23111.12s, val 404.97s) | batch mean 405.458s max 407.787s (57 batches)
+2026-11-13 11:36:11,608 INFO epoch 13 | lr=0.0005 train_acc=0.9408 train_loss=0.2201 val_acc=0.8485 val_loss=0.4490 | epoch 23515.35s (train 23110.77s, val 404.47s) | batch mean 405.452s max 407.611s (57 batches)
+2026-11-13 18:08:00,865 INFO epoch 14 | lr=0.0005 train_acc=0.9397 train_loss=0.1938 val_acc=0.8745 val_loss=0.4444 | epoch 23509.24s (train 23103.02s, val 406.08s) | batch mean 405.316s max 407.002s (57 batches)
+2026-11-14 00:39:51,589 INFO epoch 15 | lr=0.0005 train_acc=0.9539 train_loss=0.1733 val_acc=0.8485 val_loss=0.4244 | epoch 23510.71s (train 23104.03s, val 406.58s) | batch mean 405.334s max 407.023s (57 batches)
+2026-11-14 07:11:46,244 INFO epoch 16 | lr=0.0005 train_acc=0.9660 train_loss=0.1623 val_acc=0.8312 val_loss=0.4724 | epoch 23514.64s (train 23108.85s, val 405.62s) | batch mean 405.418s max 406.778s (57 batches)
+2026-11-14 13:43:44,148 INFO epoch 17 | lr=0.0005 train_acc=0.9561 train_loss=0.1793 val_acc=0.8615 val_loss=0.4078 | epoch 23517.89s (train 23112.40s, val 405.37s) | batch mean 405.481s max 407.007s (57 batches)
+2026-11-14 20:15:35,073 INFO epoch 18 | lr=0.0005 train_acc=0.9518 train_loss=0.1772 val_acc=0.8485 val_loss=0.5272 | epoch 23510.91s (train 23106.31s, val 404.48s) | batch mean 405.374s max 407.554s (57 batches)
+2026-11-15 02:47:23,330 INFO epoch 19 | lr=0.0005 train_acc=0.9441 train_loss=0.2026 val_acc=0.8658 val_loss=0.4118 | epoch 23508.24s (train 23104.11s, val 403.99s) | batch mean 405.335s max 406.695s (57 batches)
+2026-11-15 09:19:17,036 INFO epoch 20 | lr=0.0005 train_acc=0.9594 train_loss=0.1598 val_acc=0.8615 val_loss=0.4190 | epoch 23513.69s (train 23108.19s, val 405.35s) | batch mean 405.407s max 407.444s (57 batches)
+2026-11-15 15:51:08,540 INFO epoch 21 | lr=0.0005 train_acc=0.9616 train_loss=0.1611 val_acc=0.8571 val_loss=0.4516 | epoch 23511.49s (train 23107.17s, val 404.21s) | batch mean 405.389s max 407.503s (57 batches)
+2026-11-15 22:23:02,095 INFO epoch 22 | lr=0.0002 train_acc=0.9748 train_loss=0.1113 val_acc=0.8615 val_loss=0.4209 | epoch 23513.54s (train 23106.48s, val 406.89s) | batch mean 405.377s max 406.916s (57 batches)
+2026-11-15 22:23:02,134 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+2026-11-15 22:23:02,135 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'test_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-15 22:31:18,543 INFO Finished: {'test_loss': 0.3468809127807617, 'test_acc': 0.8888888955116272}
+2026-11-15 22:31:18,544 INFO Timing: total 541390.3s (fit 540866.3s, test 496.3s) | epoch mean 23515.91s | batch mean 405.446s
+2026-11-15 22:31:18,544 INFO === cnn_frqi_feature_maps_sampler_ansatz_dense / subset_3 ===
+2026-11-15 22:31:18,545 INFO Dataset: /mnt/data02/mkordasz/datasets_joblib/MNIST_Digits_5_subsets_train_val_test_16x16.joblib
+2026-11-15 22:31:18,662 INFO Train: 921, Val: 231, Test: 288
+2026-11-15 22:31:46,475 INFO ==========================================================================================
+Layer (type:depth-idx)                   Output Shape              Param #
+==========================================================================================
+CNNFRQISamplerAnsatzDenseClassifier      [16, 10]                  --
+├─Sequential: 1-1                        [16, 8, 8, 8]             --
+│    └─Conv2d: 2-1                       [16, 8, 16, 16]           80
+│    └─BatchNorm2d: 2-2                  [16, 8, 16, 16]           16
+│    └─ReLU: 2-3                         [16, 8, 16, 16]           --
+│    └─MaxPool2d: 2-4                    [16, 8, 8, 8]             --
+│    └─Conv2d: 2-5                       [16, 8, 8, 8]             584
+│    └─BatchNorm2d: 2-6                  [16, 8, 8, 8]             16
+│    └─ReLU: 2-7                         [16, 8, 8, 8]             --
+├─GEQIELayer: 1-2                        [128, 128]                --
+├─ModuleList: 1-3                        --                        --
+│    └─SamplerAnsatzLayer: 2-8           [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-9           [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-10          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-11          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-12          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-13          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-14          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-15          [16, 128]                 21
+├─Flatten: 1-4                           [16, 1024]                --
+├─Linear: 1-5                            [16, 10]                  10,250
+├─LogSoftmax: 1-6                        [16, 10]                  --
+==========================================================================================
+Total params: 11,114
+Trainable params: 11,114
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 1.43
+==========================================================================================
+Input size (MB): 0.02
+Forward/backward pass size (MB): 0.79
+Params size (MB): 0.04
+Estimated Total Size (MB): 0.85
+==========================================================================================
+2026-11-15 22:31:46,496 INFO GPU available: False, used: False
+2026-11-15 22:31:46,496 INFO TPU available: False, using: 0 TPU cores
+2026-11-15 22:31:46,496 INFO 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+2026-11-15 22:31:46,497 INFO 💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+2026-11-15 22:31:46,501 INFO 
+  | Name      | Type                                | Params | Mode  | FLOPs
+----------------------------------------------------------------------------------
+0 | model     | CNNFRQISamplerAnsatzDenseClassifier | 11.1 K | train | 0    
+1 | train_acc | MulticlassAccuracy                  | 0      | train | 0    
+2 | val_acc   | MulticlassAccuracy                  | 0      | train | 0    
+3 | test_acc  | MulticlassAccuracy                  | 0      | train | 0    
+----------------------------------------------------------------------------------
+11.1 K    Trainable params
+0         Non-trainable params
+11.1 K    Total params
+0.044     Total estimated model params size (MB)
+25        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+2026-11-15 22:31:46,504 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+2026-11-15 22:31:46,504 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-15 22:31:46,505 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-16 05:03:43,307 INFO epoch 0 | lr=0.0010 train_acc=0.4836 train_loss=1.6482 val_acc=0.6667 val_loss=1.0771 | epoch 23516.80s (train 23111.30s, val 405.38s) | batch mean 405.461s max 407.845s (57 batches)
+2026-11-16 11:35:47,686 INFO epoch 1 | lr=0.0010 train_acc=0.7961 train_loss=0.7415 val_acc=0.7749 val_loss=0.7573 | epoch 23524.36s (train 23117.21s, val 407.07s) | batch mean 405.565s max 406.942s (57 batches)
+2026-11-16 18:07:50,140 INFO epoch 2 | lr=0.0010 train_acc=0.8421 train_loss=0.5677 val_acc=0.8139 val_loss=0.5989 | epoch 23522.44s (train 23117.31s, val 404.97s) | batch mean 405.567s max 406.852s (57 batches)
+2026-11-17 00:39:48,160 INFO epoch 3 | lr=0.0010 train_acc=0.8498 train_loss=0.5065 val_acc=0.8225 val_loss=0.5923 | epoch 23518.00s (train 23112.61s, val 405.23s) | batch mean 405.484s max 407.316s (57 batches)
+2026-11-17 07:11:57,364 INFO epoch 4 | lr=0.0010 train_acc=0.8662 train_loss=0.4449 val_acc=0.8355 val_loss=0.5249 | epoch 23529.19s (train 23123.98s, val 405.07s) | batch mean 405.684s max 407.562s (57 batches)
+2026-11-17 13:44:06,451 INFO epoch 5 | lr=0.0010 train_acc=0.9112 train_loss=0.3341 val_acc=0.8398 val_loss=0.5146 | epoch 23529.06s (train 23122.49s, val 406.48s) | batch mean 405.658s max 407.439s (57 batches)
+2026-11-17 20:16:13,160 INFO epoch 6 | lr=0.0010 train_acc=0.9079 train_loss=0.3171 val_acc=0.8225 val_loss=0.5599 | epoch 23526.69s (train 23121.00s, val 405.54s) | batch mean 405.632s max 408.029s (57 batches)
+2026-11-18 02:48:05,643 INFO epoch 7 | lr=0.0010 train_acc=0.9156 train_loss=0.3106 val_acc=0.8485 val_loss=0.5133 | epoch 23512.47s (train 23105.42s, val 406.91s) | batch mean 405.358s max 407.377s (57 batches)
+2026-11-18 09:19:58,184 INFO epoch 8 | lr=0.0010 train_acc=0.9079 train_loss=0.3007 val_acc=0.8095 val_loss=0.5356 | epoch 23512.52s (train 23106.06s, val 406.34s) | batch mean 405.369s max 407.100s (57 batches)
+2026-11-18 15:51:52,244 INFO epoch 9 | lr=0.0010 train_acc=0.9211 train_loss=0.2677 val_acc=0.8225 val_loss=0.5276 | epoch 23514.04s (train 23109.45s, val 404.46s) | batch mean 405.429s max 407.164s (57 batches)
+2026-11-18 22:23:45,964 INFO epoch 10 | lr=0.0010 train_acc=0.9408 train_loss=0.2378 val_acc=0.8182 val_loss=0.5250 | epoch 23513.70s (train 23109.20s, val 404.34s) | batch mean 405.425s max 406.712s (57 batches)
+2026-11-19 04:55:53,794 INFO epoch 11 | lr=0.0010 train_acc=0.9353 train_loss=0.2350 val_acc=0.8398 val_loss=0.4786 | epoch 23527.81s (train 23121.97s, val 405.68s) | batch mean 405.649s max 407.427s (57 batches)
+2026-11-19 11:27:45,747 INFO epoch 12 | lr=0.0010 train_acc=0.9309 train_loss=0.2453 val_acc=0.8139 val_loss=0.5501 | epoch 23511.94s (train 23106.34s, val 405.48s) | batch mean 405.374s max 407.504s (57 batches)
+2026-11-19 17:59:42,770 INFO epoch 13 | lr=0.0010 train_acc=0.9145 train_loss=0.2704 val_acc=0.7879 val_loss=0.6467 | epoch 23517.01s (train 23110.69s, val 406.17s) | batch mean 405.451s max 407.511s (57 batches)
+2026-11-20 00:31:48,442 INFO epoch 14 | lr=0.0010 train_acc=0.8344 train_loss=0.5204 val_acc=0.7446 val_loss=0.6893 | epoch 23525.66s (train 23119.56s, val 405.93s) | batch mean 405.606s max 406.894s (57 batches)
+2026-11-20 07:04:00,754 INFO epoch 15 | lr=0.0010 train_acc=0.8454 train_loss=0.4216 val_acc=0.7879 val_loss=0.6761 | epoch 23532.30s (train 23125.21s, val 406.90s) | batch mean 405.705s max 407.149s (57 batches)
+2026-11-20 13:35:51,266 INFO epoch 16 | lr=0.0005 train_acc=0.8904 train_loss=0.3135 val_acc=0.8268 val_loss=0.5511 | epoch 23510.50s (train 23103.71s, val 406.59s) | batch mean 405.328s max 407.458s (57 batches)
+2026-11-20 13:35:51,301 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+2026-11-20 13:35:51,301 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'test_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-20 13:44:02,212 INFO Finished: {'test_loss': 0.5808217525482178, 'test_acc': 0.8472222089767456}
+2026-11-20 13:44:02,212 INFO Timing: total 400363.6s (fit 399844.8s, test 490.8s) | epoch mean 23520.26s | batch mean 405.514s
+2026-11-20 13:44:02,213 INFO === cnn_frqi_feature_maps_sampler_ansatz_dense / subset_4 ===
+2026-11-20 13:44:02,213 INFO Dataset: /mnt/data02/mkordasz/datasets_joblib/MNIST_Digits_5_subsets_train_val_test_16x16.joblib
+2026-11-20 13:44:02,331 INFO Train: 921, Val: 231, Test: 288
+2026-11-20 13:44:29,795 INFO ==========================================================================================
+Layer (type:depth-idx)                   Output Shape              Param #
+==========================================================================================
+CNNFRQISamplerAnsatzDenseClassifier      [16, 10]                  --
+├─Sequential: 1-1                        [16, 8, 8, 8]             --
+│    └─Conv2d: 2-1                       [16, 8, 16, 16]           80
+│    └─BatchNorm2d: 2-2                  [16, 8, 16, 16]           16
+│    └─ReLU: 2-3                         [16, 8, 16, 16]           --
+│    └─MaxPool2d: 2-4                    [16, 8, 8, 8]             --
+│    └─Conv2d: 2-5                       [16, 8, 8, 8]             584
+│    └─BatchNorm2d: 2-6                  [16, 8, 8, 8]             16
+│    └─ReLU: 2-7                         [16, 8, 8, 8]             --
+├─GEQIELayer: 1-2                        [128, 128]                --
+├─ModuleList: 1-3                        --                        --
+│    └─SamplerAnsatzLayer: 2-8           [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-9           [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-10          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-11          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-12          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-13          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-14          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-15          [16, 128]                 21
+├─Flatten: 1-4                           [16, 1024]                --
+├─Linear: 1-5                            [16, 10]                  10,250
+├─LogSoftmax: 1-6                        [16, 10]                  --
+==========================================================================================
+Total params: 11,114
+Trainable params: 11,114
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 1.43
+==========================================================================================
+Input size (MB): 0.02
+Forward/backward pass size (MB): 0.79
+Params size (MB): 0.04
+Estimated Total Size (MB): 0.85
+==========================================================================================
+2026-11-20 13:44:29,821 INFO GPU available: False, used: False
+2026-11-20 13:44:29,821 INFO TPU available: False, using: 0 TPU cores
+2026-11-20 13:44:29,821 INFO 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+2026-11-20 13:44:29,822 INFO 💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+2026-11-20 13:44:29,826 INFO 
+  | Name      | Type                                | Params | Mode  | FLOPs
+----------------------------------------------------------------------------------
+0 | model     | CNNFRQISamplerAnsatzDenseClassifier | 11.1 K | train | 0    
+1 | train_acc | MulticlassAccuracy                  | 0      | train | 0    
+2 | val_acc   | MulticlassAccuracy                  | 0      | train | 0    
+3 | test_acc  | MulticlassAccuracy                  | 0      | train | 0    
+----------------------------------------------------------------------------------
+11.1 K    Trainable params
+0         Non-trainable params
+11.1 K    Total params
+0.044     Total estimated model params size (MB)
+25        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+2026-11-20 13:44:29,829 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+2026-11-20 13:44:29,829 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-20 13:44:29,830 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-20 20:16:39,954 INFO epoch 0 | lr=0.0010 train_acc=0.4572 train_loss=1.6676 val_acc=0.6623 val_loss=1.0469 | epoch 23530.12s (train 23126.91s, val 403.07s) | batch mean 405.735s max 407.897s (57 batches)
+2026-11-21 02:48:34,088 INFO epoch 1 | lr=0.0010 train_acc=0.7730 train_loss=0.7446 val_acc=0.7835 val_loss=0.6967 | epoch 23514.12s (train 23109.86s, val 404.11s) | batch mean 405.436s max 406.864s (57 batches)
+2026-11-21 09:20:29,113 INFO epoch 2 | lr=0.0010 train_acc=0.8531 train_loss=0.5384 val_acc=0.8571 val_loss=0.6020 | epoch 23515.01s (train 23110.81s, val 404.05s) | batch mean 405.453s max 406.958s (57 batches)
+2026-11-21 15:52:20,940 INFO epoch 3 | lr=0.0010 train_acc=0.8739 train_loss=0.4308 val_acc=0.8225 val_loss=0.5530 | epoch 23511.81s (train 23106.58s, val 405.07s) | batch mean 405.379s max 407.024s (57 batches)
+2026-11-21 22:24:13,783 INFO epoch 4 | lr=0.0010 train_acc=0.8761 train_loss=0.4425 val_acc=0.8312 val_loss=0.5386 | epoch 23512.82s (train 23107.95s, val 404.77s) | batch mean 405.403s max 407.366s (57 batches)
+2026-11-22 04:56:13,214 INFO epoch 5 | lr=0.0010 train_acc=0.8827 train_loss=0.3925 val_acc=0.8182 val_loss=0.6146 | epoch 23519.41s (train 23114.11s, val 405.15s) | batch mean 405.511s max 407.317s (57 batches)
+2026-11-22 11:28:08,791 INFO epoch 6 | lr=0.0010 train_acc=0.8958 train_loss=0.3677 val_acc=0.8485 val_loss=0.5229 | epoch 23515.56s (train 23110.28s, val 405.14s) | batch mean 405.443s max 406.913s (57 batches)
+2026-11-22 18:00:15,522 INFO epoch 7 | lr=0.0010 train_acc=0.8980 train_loss=0.3498 val_acc=0.8571 val_loss=0.4783 | epoch 23526.71s (train 23120.06s, val 406.50s) | batch mean 405.615s max 407.050s (57 batches)
+2026-11-23 00:32:07,448 INFO epoch 8 | lr=0.0010 train_acc=0.9221 train_loss=0.2633 val_acc=0.8139 val_loss=0.5233 | epoch 23511.90s (train 23106.32s, val 405.44s) | batch mean 405.374s max 406.831s (57 batches)
+2026-11-23 07:03:58,446 INFO epoch 9 | lr=0.0010 train_acc=0.9178 train_loss=0.3232 val_acc=0.8182 val_loss=0.5719 | epoch 23510.98s (train 23105.95s, val 404.88s) | batch mean 405.368s max 407.512s (57 batches)
+2026-11-23 13:35:51,303 INFO epoch 10 | lr=0.0010 train_acc=0.9156 train_loss=0.2536 val_acc=0.8268 val_loss=0.5355 | epoch 23512.84s (train 23106.75s, val 405.94s) | batch mean 405.382s max 406.813s (57 batches)
+2026-11-23 20:07:35,172 INFO epoch 11 | lr=0.0010 train_acc=0.9057 train_loss=0.2877 val_acc=0.8139 val_loss=0.5751 | epoch 23503.85s (train 23098.69s, val 405.00s) | batch mean 405.240s max 407.431s (57 batches)
+2026-11-24 02:39:23,416 INFO epoch 12 | lr=0.0005 train_acc=0.9386 train_loss=0.2268 val_acc=0.8398 val_loss=0.4657 | epoch 23508.23s (train 23104.32s, val 403.80s) | batch mean 405.339s max 407.839s (57 batches)
+2026-11-24 09:11:04,887 INFO epoch 13 | lr=0.0005 train_acc=0.9529 train_loss=0.2048 val_acc=0.8571 val_loss=0.4307 | epoch 23501.45s (train 23096.61s, val 404.70s) | batch mean 405.204s max 406.837s (57 batches)
+2026-11-24 15:43:06,306 INFO epoch 14 | lr=0.0005 train_acc=0.9452 train_loss=0.1966 val_acc=0.8442 val_loss=0.4403 | epoch 23521.40s (train 23112.14s, val 409.09s) | batch mean 405.476s max 408.331s (57 batches)
+2026-11-24 22:15:32,132 INFO epoch 15 | lr=0.0005 train_acc=0.9529 train_loss=0.1673 val_acc=0.8485 val_loss=0.4825 | epoch 23545.81s (train 23136.57s, val 409.03s) | batch mean 405.905s max 407.969s (57 batches)
+2026-11-25 04:47:56,979 INFO epoch 16 | lr=0.0005 train_acc=0.9627 train_loss=0.1539 val_acc=0.8658 val_loss=0.4241 | epoch 23544.83s (train 23137.00s, val 407.64s) | batch mean 405.912s max 408.963s (57 batches)
+2026-11-25 11:20:03,474 INFO epoch 17 | lr=0.0005 train_acc=0.9748 train_loss=0.1272 val_acc=0.8571 val_loss=0.4327 | epoch 23526.48s (train 23121.21s, val 405.12s) | batch mean 405.635s max 407.151s (57 batches)
+2026-11-25 17:51:55,215 INFO epoch 18 | lr=0.0005 train_acc=0.9616 train_loss=0.1570 val_acc=0.8528 val_loss=0.4296 | epoch 23511.73s (train 23106.78s, val 404.77s) | batch mean 405.382s max 407.945s (57 batches)
+2026-11-26 00:23:40,246 INFO epoch 19 | lr=0.0005 train_acc=0.9748 train_loss=0.1285 val_acc=0.8615 val_loss=0.4264 | epoch 23505.01s (train 23100.68s, val 404.18s) | batch mean 405.275s max 407.014s (57 batches)
+2026-11-26 06:55:32,280 INFO epoch 20 | lr=0.0005 train_acc=0.9737 train_loss=0.1219 val_acc=0.8918 val_loss=0.3977 | epoch 23512.02s (train 23106.00s, val 405.90s) | batch mean 405.369s max 407.962s (57 batches)
+2026-11-26 13:27:26,361 INFO epoch 21 | lr=0.0005 train_acc=0.9660 train_loss=0.1302 val_acc=0.8745 val_loss=0.4018 | epoch 23514.06s (train 23109.61s, val 404.32s) | batch mean 405.432s max 407.179s (57 batches)
+2026-11-26 19:59:27,332 INFO epoch 22 | lr=0.0005 train_acc=0.9759 train_loss=0.1169 val_acc=0.8874 val_loss=0.3695 | epoch 23520.96s (train 23115.44s, val 405.38s) | batch mean 405.534s max 408.273s (57 batches)
+2026-11-27 02:31:24,999 INFO epoch 23 | lr=0.0005 train_acc=0.9857 train_loss=0.0879 val_acc=0.8918 val_loss=0.3700 | epoch 23517.65s (train 23110.44s, val 407.08s) | batch mean 405.446s max 406.996s (57 batches)
+2026-11-27 09:03:32,271 INFO epoch 24 | lr=0.0005 train_acc=0.9912 train_loss=0.0838 val_acc=0.8874 val_loss=0.3639 | epoch 23527.25s (train 23121.92s, val 405.22s) | batch mean 405.648s max 407.719s (57 batches)
+2026-11-27 15:35:29,970 INFO epoch 25 | lr=0.0005 train_acc=0.9868 train_loss=0.0824 val_acc=0.9091 val_loss=0.3540 | epoch 23517.68s (train 23113.84s, val 403.72s) | batch mean 405.506s max 407.759s (57 batches)
+2026-11-27 22:07:22,355 INFO epoch 26 | lr=0.0005 train_acc=0.9726 train_loss=0.1132 val_acc=0.8615 val_loss=0.4421 | epoch 23512.37s (train 23106.10s, val 406.11s) | batch mean 405.370s max 406.913s (57 batches)
+2026-11-28 04:39:14,798 INFO epoch 27 | lr=0.0005 train_acc=0.9748 train_loss=0.1174 val_acc=0.8485 val_loss=0.4227 | epoch 23512.43s (train 23108.72s, val 403.56s) | batch mean 405.416s max 407.443s (57 batches)
+2026-11-28 11:11:18,486 INFO epoch 28 | lr=0.0005 train_acc=0.9748 train_loss=0.1157 val_acc=0.8701 val_loss=0.3893 | epoch 23523.67s (train 23116.79s, val 406.71s) | batch mean 405.558s max 406.937s (57 batches)
+2026-11-28 17:43:11,918 INFO epoch 29 | lr=0.0005 train_acc=0.9934 train_loss=0.0760 val_acc=0.8745 val_loss=0.4163 | epoch 23513.42s (train 23107.20s, val 406.04s) | batch mean 405.389s max 407.463s (57 batches)
+2026-11-29 00:15:08,125 INFO epoch 30 | lr=0.0002 train_acc=0.9934 train_loss=0.0602 val_acc=0.8658 val_loss=0.4304 | epoch 23516.19s (train 23110.54s, val 405.50s) | batch mean 405.448s max 407.294s (57 batches)
+2026-11-29 00:15:08,167 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+2026-11-29 00:15:08,167 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'test_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-29 00:23:17,434 INFO Finished: {'test_loss': 0.35153281688690186, 'test_acc': 0.8715277910232544}
+2026-11-29 00:23:17,434 INFO Timing: total 729555.1s (fit 729038.3s, test 489.2s) | epoch mean 23517.35s | batch mean 405.470s
+2026-11-29 00:23:17,435 INFO === cnn_frqi_feature_maps_sampler_ansatz_dense / subset_5 ===
+2026-11-29 00:23:17,435 INFO Dataset: /mnt/data02/mkordasz/datasets_joblib/MNIST_Digits_5_subsets_train_val_test_16x16.joblib
+2026-11-29 00:23:17,552 INFO Train: 921, Val: 231, Test: 288
+2026-11-29 00:23:45,112 INFO ==========================================================================================
+Layer (type:depth-idx)                   Output Shape              Param #
+==========================================================================================
+CNNFRQISamplerAnsatzDenseClassifier      [16, 10]                  --
+├─Sequential: 1-1                        [16, 8, 8, 8]             --
+│    └─Conv2d: 2-1                       [16, 8, 16, 16]           80
+│    └─BatchNorm2d: 2-2                  [16, 8, 16, 16]           16
+│    └─ReLU: 2-3                         [16, 8, 16, 16]           --
+│    └─MaxPool2d: 2-4                    [16, 8, 8, 8]             --
+│    └─Conv2d: 2-5                       [16, 8, 8, 8]             584
+│    └─BatchNorm2d: 2-6                  [16, 8, 8, 8]             16
+│    └─ReLU: 2-7                         [16, 8, 8, 8]             --
+├─GEQIELayer: 1-2                        [128, 128]                --
+├─ModuleList: 1-3                        --                        --
+│    └─SamplerAnsatzLayer: 2-8           [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-9           [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-10          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-11          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-12          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-13          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-14          [16, 128]                 21
+│    └─SamplerAnsatzLayer: 2-15          [16, 128]                 21
+├─Flatten: 1-4                           [16, 1024]                --
+├─Linear: 1-5                            [16, 10]                  10,250
+├─LogSoftmax: 1-6                        [16, 10]                  --
+==========================================================================================
+Total params: 11,114
+Trainable params: 11,114
+Non-trainable params: 0
+Total mult-adds (Units.MEGABYTES): 1.43
+==========================================================================================
+Input size (MB): 0.02
+Forward/backward pass size (MB): 0.79
+Params size (MB): 0.04
+Estimated Total Size (MB): 0.85
+==========================================================================================
+2026-11-29 00:23:45,132 INFO GPU available: False, used: False
+2026-11-29 00:23:45,132 INFO TPU available: False, using: 0 TPU cores
+2026-11-29 00:23:45,132 INFO 💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+2026-11-29 00:23:45,133 INFO 💡 Tip: For seamless cloud uploads and versioning, try installing [litmodels](https://pypi.org/project/litmodels/) to enable LitModelCheckpoint, which syncs automatically with the Lightning model registry.
+2026-11-29 00:23:45,137 INFO 
+  | Name      | Type                                | Params | Mode  | FLOPs
+----------------------------------------------------------------------------------
+0 | model     | CNNFRQISamplerAnsatzDenseClassifier | 11.1 K | train | 0    
+1 | train_acc | MulticlassAccuracy                  | 0      | train | 0    
+2 | val_acc   | MulticlassAccuracy                  | 0      | train | 0    
+3 | test_acc  | MulticlassAccuracy                  | 0      | train | 0    
+----------------------------------------------------------------------------------
+11.1 K    Trainable params
+0         Non-trainable params
+11.1 K    Total params
+0.044     Total estimated model params size (MB)
+25        Modules in train mode
+0         Modules in eval mode
+0         Total Flops
+2026-11-29 00:23:45,140 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+2026-11-29 00:23:45,140 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'train_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-29 00:23:45,141 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'val_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-11-29 06:55:48,209 INFO epoch 0 | lr=0.0010 train_acc=0.5011 train_loss=1.6264 val_acc=0.6277 val_loss=1.1334 | epoch 23523.06s (train 23118.38s, val 404.52s) | batch mean 405.586s max 408.415s (57 batches)
+2026-11-29 13:27:43,327 INFO epoch 1 | lr=0.0010 train_acc=0.7730 train_loss=0.7866 val_acc=0.7229 val_loss=0.8620 | epoch 23515.10s (train 23111.41s, val 403.54s) | batch mean 405.463s max 407.477s (57 batches)
+2026-11-29 19:59:30,340 INFO epoch 2 | lr=0.0010 train_acc=0.8257 train_loss=0.5649 val_acc=0.8485 val_loss=0.5750 | epoch 23507.00s (train 23100.86s, val 406.02s) | batch mean 405.278s max 406.863s (57 batches)
+2026-11-30 02:31:29,903 INFO epoch 3 | lr=0.0010 train_acc=0.8871 train_loss=0.4362 val_acc=0.8052 val_loss=0.5878 | epoch 23519.55s (train 23114.23s, val 405.16s) | batch mean 405.513s max 407.283s (57 batches)
+2026-11-30 09:03:38,749 INFO epoch 4 | lr=0.0010 train_acc=0.8860 train_loss=0.4001 val_acc=0.8571 val_loss=0.5008 | epoch 23528.83s (train 23121.76s, val 406.94s) | batch mean 405.645s max 407.865s (57 batches)
+2026-11-30 15:35:40,285 INFO epoch 5 | lr=0.0010 train_acc=0.9046 train_loss=0.3209 val_acc=0.8268 val_loss=0.4590 | epoch 23521.52s (train 23114.47s, val 406.88s) | batch mean 405.517s max 407.275s (57 batches)
+2026-11-30 22:07:34,334 INFO epoch 6 | lr=0.0010 train_acc=0.9101 train_loss=0.3125 val_acc=0.8788 val_loss=0.4143 | epoch 23514.03s (train 23107.23s, val 406.72s) | batch mean 405.390s max 408.015s (57 batches)
+2026-12-01 04:39:29,607 INFO epoch 7 | lr=0.0010 train_acc=0.9353 train_loss=0.2539 val_acc=0.8788 val_loss=0.4203 | epoch 23515.26s (train 23108.88s, val 406.25s) | batch mean 405.419s max 407.168s (57 batches)
+2026-12-01 11:11:22,682 INFO epoch 8 | lr=0.0010 train_acc=0.9408 train_loss=0.2253 val_acc=0.8398 val_loss=0.4443 | epoch 23513.06s (train 23107.48s, val 405.44s) | batch mean 405.394s max 406.828s (57 batches)
+2026-12-01 17:43:07,924 INFO epoch 9 | lr=0.0010 train_acc=0.9232 train_loss=0.2405 val_acc=0.8528 val_loss=0.4759 | epoch 23505.23s (train 23101.06s, val 404.02s) | batch mean 405.282s max 407.160s (57 batches)
+2026-12-02 00:14:59,662 INFO epoch 10 | lr=0.0010 train_acc=0.9298 train_loss=0.2524 val_acc=0.7749 val_loss=0.6297 | epoch 23511.72s (train 23106.48s, val 405.10s) | batch mean 405.377s max 406.975s (57 batches)
+2026-12-02 06:46:57,052 INFO epoch 11 | lr=0.0005 train_acc=0.9364 train_loss=0.2287 val_acc=0.8615 val_loss=0.4655 | epoch 23517.37s (train 23110.51s, val 406.68s) | batch mean 405.448s max 407.412s (57 batches)
+2026-12-02 06:46:57,086 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+
+2026-12-02 06:46:57,086 WARNING /home/ODM/mkordasz/geqie/.venv/lib/python3.11/site-packages/lightning/pytorch/trainer/connectors/data_connector.py:434: The 'test_dataloader' does not have many workers which may be a bottleneck. Consider increasing the value of the `num_workers` argument` to `num_workers=63` in the `DataLoader` to improve performance.
+
+2026-12-02 06:55:07,238 INFO Finished: {'test_loss': 0.37572750449180603, 'test_acc': 0.875}
+2026-12-02 06:55:07,238 INFO Timing: total 282709.7s (fit 282191.9s, test 490.1s) | epoch mean 23515.98s | batch mean 405.443s
+2026-12-02 06:55:07,254 INFO Summary:
+                                     model  subset status  epochs  test_acc  test_loss  batch_seconds_mean  epoch_seconds_mean  fit_seconds  total_seconds
+cnn_frqi_feature_maps_sampler_ansatz_dense       1     ok      15  0.840278   0.537309            406.0543           23552.809   353292.497     353815.481
+cnn_frqi_feature_maps_sampler_ansatz_dense       2     ok      23  0.888889   0.346881            405.4456           23515.908   540866.277     541390.342
+cnn_frqi_feature_maps_sampler_ansatz_dense       3     ok      17  0.847222   0.580822            405.5145           23520.263   399844.786     400363.569
+cnn_frqi_feature_maps_sampler_ansatz_dense       4     ok      31  0.871528   0.351533            405.4704           23517.348   729038.321     729555.124
+cnn_frqi_feature_maps_sampler_ansatz_dense       5     ok      12  0.875000   0.375728            405.4426           23515.977   282191.938     282709.707

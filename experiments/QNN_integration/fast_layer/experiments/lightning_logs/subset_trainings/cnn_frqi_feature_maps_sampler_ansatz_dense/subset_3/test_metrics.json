@@ -2,13 +2,13 @@
   "model": "cnn_frqi_feature_maps_sampler_ansatz_dense",
   "subset": 3,
   "status": "ok",
-  "log_dir": "/home/ODM/rpotempa/geqie/experiments/QNN_integration/lightning_logs/cnn_frqi_feature_maps_sampler_ansatz_dense/subset_3",
-  "epochs": 6,
-  "fit_seconds": 19420.308,
-  "epoch_seconds_mean": 3236.694,
-  "batch_seconds_mean": 50.6366,
-  "test_seconds": 419.482,
-  "total_seconds": 19864.084,
-  "test_loss": 14.706089973449707,
-  "test_acc": 0.1006944477558136
+  "log_dir": "/home/ODM/mkordasz/geqie/experiments/QNN_integration/fast_layer/lightning_logs/cnn_frqi_feature_maps_sampler_ansatz_dense/subset_3",
+  "epochs": 17,
+  "fit_seconds": 399844.786,
+  "epoch_seconds_mean": 23520.263,
+  "batch_seconds_mean": 405.5145,
+  "test_seconds": 490.817,
+  "total_seconds": 400363.569,
+  "test_loss": 0.5808217525482178,
+  "test_acc": 0.8472222089767456
 }
