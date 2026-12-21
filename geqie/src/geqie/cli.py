@@ -105,9 +105,18 @@ def execute_options(func) -> Callable:
 
 
 def retrieve_options(func) -> Callable:
+    def _parse_image_shape(ctx, param, value: str | None) -> tuple[int, ...] | None:
+        if value is None:
+            return None
+        try:
+            return tuple(int(size) for size in value.split(","))
+        except ValueError:
+            raise click.BadParameter(f"Expected comma-separated integers, got: {value!r}")
+
     @cloup.option("--encoding", required=True, type=str, help="Name of the encoding from 'encodings' directory.")
     @cloup.option("--result", required=True, type=str, help="Result from simulation")
     @cloup.option("--bitrate", type=int, default=8, show_default=True, help="Number of color bits for encodings that support it")
+    @cloup.option("--image-shape", callback=_parse_image_shape, help="Spatial shape of the original image, e.g. '2,4'; crops the padded reconstruction")
     @functools.wraps(func)
     def wrapper(*args, **kwargs):
         return func(*args, **kwargs)
@@ -204,7 +213,13 @@ def retrieve(**params):
     params["logging_level"] = logging_levels.cli_verbosity_to_logging_level(params.get("verbosity_level", 0))
 
     retrieve_function = _import_encoding(**params).retrieve_function
-    print(retrieve_function(json.loads(params.get("result")), **params))
+    encoding_params = {"bitrate": params["bitrate"], **params.get("encoding_params", {})}
+    print(main.retrieve(
+        retrieve_function,
+        json.loads(params["result"]),
+        image_shape=params.get("image_shape"),
+        encoding_params=encoding_params,
+    ))
 
 
 if __name__ == '__main__':

@@ -37,7 +37,7 @@ def retrieve(results: str, **_) -> np.ndarray:
         if c == "1":
             ones.flat[m] += n
 
-    p1 = np.where(total > 0, ones / total, 0.0)
+    p1 = np.divide(ones, total, out=np.zeros_like(ones), where=total > 0)
 
     theta = np.arcsin(np.sqrt(p1))
     raw_f = theta * (NORMALIZATION_FACTOR / (np.pi / 2))

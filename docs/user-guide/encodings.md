@@ -35,6 +35,10 @@ Each encoding module exposes:
 
 `coords` are pixel indices (e.g. `u, v` for 2D images) and `R = ceil(log2(max(image.shape)))`. Every function should accept `**kwargs`, as all `encoding_params` are passed to all functions.
 
+The position register always addresses a `2**R` grid along every spatial axis, so the `data` state of pixel `coords` should be the basis state `np.ravel_multi_index(coords, (2**R,) * len(coords))`. Images whose sides are not equal powers of two are padded: GEQIE removes the padded positions from the initial state, so they carry no amplitude, and `geqie.retrieve(..., image_shape=image.shape[:2])` crops the reconstruction back to the original shape.
+
+The encoding unitary is the QR orthonormalization of `G = sum |data><data| (x) map`, with the phases of the triangular factor moved into `Q`. As a result, the encoding unitary equals `G` whenever `G` is unitary, and otherwise each column `G|j>` is normalized, provided the columns reached from the initial state are mutually orthogonal (e.g. `mcqi`, `ncqi`).
+
 ## Custom encodings
 
 Any functions with the signatures above can be passed to [`geqie.encode`][geqie.main.encode]. For example, FRQI can be written as:
@@ -53,7 +57,7 @@ def init(n_qubits: int, **_) -> Statevector:
 
 def data(u: int, v: int, R: int, image: np.ndarray, **_) -> Statevector:
     data_vector = np.zeros(2 ** (2 * R))
-    data_vector[np.ravel_multi_index((u, v), image.shape)] = 1
+    data_vector[np.ravel_multi_index((u, v), (2**R, 2**R))] = 1
     return Statevector(data_vector)
 
 

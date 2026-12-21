@@ -61,6 +61,7 @@ def encode(
     R = int(np.ceil(np.log2(max(shape))))
     G = None
     G_blocks = None
+    occupied_positions = set()
 
     for coords in np.ndindex(*shape):
         data_vector = data_function(*coords, R=R, image=image, **encoding_params)
@@ -85,10 +86,12 @@ def encode(
 
         conjugated = amplitudes.conj()
         broadcast_map = map_matrix[:, None, :]
-        for row in np.flatnonzero(amplitudes):
+        nonzero_rows = np.flatnonzero(amplitudes)
+        occupied_positions.update(nonzero_rows.tolist())
+        for row in nonzero_rows:
             G_blocks[row] += (amplitudes[row] * conjugated)[None, :, None] * broadcast_map
 
-    U = np.linalg.qr(G)[0]
+    U = _orthonormalize(G)
     if logger.isEnabledFor(levels.MATH):
         logger.math(f"G=\n{tabulate_complex(G)}")
         logger.math(f"U=\n{tabulate_complex(U)}")
@@ -96,7 +99,7 @@ def encode(
 
     U_op = Operator(U)
     n_qubits = U_op.num_qubits
-    init_state = init_function(n_qubits, **encoding_params)
+    init_state = _restrict_to_positions(init_function(n_qubits, **encoding_params), occupied_positions, data_dim)
     if logger.isEnabledFor(levels.STATE):
         logger.state(f"{init_state=}")
 
@@ -110,6 +113,31 @@ def encode(
         logger.info("\n" + str(circuit.draw()))
 
     return circuit
+
+
+def _orthonormalize(G: np.ndarray) -> np.ndarray:
+    """
+    Return the unitary ``Q`` from the QR decomposition of ``G`` with the phases of ``diag(R)`` moved into ``Q``.
+
+    LAPACK does not fix the phases of ``diag(R)``, so the raw ``Q`` can differ from ``G`` by column phases. Moving them into ``Q`` makes ``U = G`` whenever ``G`` is unitary and ``U[:, j] = G[:, j] / ||G[:, j]||`` for mutually orthogonal columns. Columns with a zero diagonal entry (e.g. padded positions) keep their phase, so ``U`` stays unitary.
+    """
+    Q, triangular = np.linalg.qr(G)
+    diagonal = np.diag(triangular)
+    magnitudes = np.abs(diagonal)
+    phases = np.divide(diagonal, magnitudes, out=np.ones_like(diagonal), where=magnitudes > 0)
+    return Q * phases
+
+
+def _restrict_to_positions(init_state: Statevector, occupied_positions: set[int], data_dim: int) -> Statevector:
+    """Zero the initial-state amplitudes of positions not covered by the image (padding of non-power-of-two shapes) and renormalize."""
+    if len(occupied_positions) == data_dim:
+        return init_state
+
+    amplitudes = np.asarray(init_state.data, dtype=complex).reshape(data_dim, -1).copy()
+    padding_mask = np.ones(data_dim, dtype=bool)
+    padding_mask[list(occupied_positions)] = False
+    amplitudes[padding_mask] = 0
+    return Statevector(amplitudes.ravel() / np.linalg.norm(amplitudes))
 
 
 def simulate(
@@ -286,6 +314,7 @@ def retrieve(
     retrieve_function: Callable[..., np.ndarray],
     results: Dict[str, int],
     image_dimensionality: int = 2,
+    image_shape: tuple[int, ...] | None = None,
     encoding_params: Dict[str, Any] = {},
     **_: Dict[Any, Any],
 ) -> np.ndarray:
@@ -300,6 +329,8 @@ def retrieve(
         Measurement counts returned by [`simulate`][geqie.main.simulate] or [`execute`][geqie.main.execute].
     image_dimensionality : int
         Number of spatial image dimensions (used by encodings that support it, e.g. ``mfrqi``).
+    image_shape : tuple[int, ...] | None
+        Spatial shape of the original image. Encodings pad images to a ``2**R`` grid along every spatial axis; if given, the reconstructed image is cropped back to this shape.
     encoding_params : dict
         Extra keyword arguments passed to the retrieve function (e.g. ``{"bitrate": 4}``).
 
@@ -308,4 +339,7 @@ def retrieve(
     np.ndarray
         Reconstructed image.
     """
-    return retrieve_function(results, image_dimensionality=image_dimensionality, **encoding_params)
+    retrieved_image = retrieve_function(results, image_dimensionality=image_dimensionality, **encoding_params)
+    if image_shape is None:
+        return retrieved_image
+    return retrieved_image[tuple(slice(0, size) for size in image_shape)]

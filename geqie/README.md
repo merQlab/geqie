@@ -155,6 +155,7 @@ Reconstructs the image from measurement counts using the encoding's retrieve fun
 geqie.retrieve(
     retrieve_function, results,
     image_dimensionality=2,
+    image_shape=None,
     encoding_params={},
 ) -> np.ndarray
 ```
@@ -164,6 +165,7 @@ geqie.retrieve(
 | `retrieve_function`    | Encoding's `retrieve_function` (e.g., `frqi.retrieve_function`)                     |
 | `results`              | Measurement counts returned by `geqie.simulate` or `geqie.execute`                  |
 | `image_dimensionality` | Number of spatial image dimensions (used by encodings that support it, e.g. `mfrqi`) |
+| `image_shape`          | Spatial shape of the original image; crops the reconstruction padded to `2**R` per axis |
 | `encoding_params`      | Extra keyword arguments passed to the retrieve function (e.g., `{"bitrate": 4}`)     |
 
 ## Examples
