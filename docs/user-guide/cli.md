@@ -64,6 +64,7 @@ Reconstructs the image from measurement counts.
 | `--encoding TEXT` | *required* | Name of the encoding |
 | `--result TEXT` | *required* | Measurement counts as JSON |
 | `--bitrate INTEGER` | `8` | Number of color bits for encodings that support it |
+| `--image-shape TEXT` | | Spatial shape of the original image, e.g. `2,4`; crops the padded reconstruction |
 | `-e, --encoding-params KEY=VALUE` | | Extra encoding parameters; may be repeated |
 
 ```bash

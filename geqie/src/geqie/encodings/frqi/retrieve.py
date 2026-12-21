@@ -34,7 +34,7 @@ def retrieve(results: str, **_) -> np.ndarray:
         if c == "1":
             ones.flat[m] += n
     
-    reconstructed_image = np.where(total > 0, np.arccos(np.sqrt(1 - ones / total)), 0)
+    reconstructed_image = np.arccos(np.sqrt(1 - np.divide(ones, total, out=np.zeros_like(ones), where=total > 0)))
     reconstructed_image = 255 * 2 * reconstructed_image / np.pi
     reconstructed_image = reconstructed_image.astype(np.uint8)        
     return reconstructed_image
